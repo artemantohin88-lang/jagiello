@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<meta charset="UTF-8">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -14,7 +15,6 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/106763595" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<meta charset="UTF-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
@@ -270,6 +270,166 @@ h1.ht{animation:up .6s .12s both}
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ══ VARIANT B UNIFIED VISUAL SYSTEM (aligned with index.html) ══ */
+:root {
+  --bg: #f8f6f2;
+  --surface: #ffffff;
+  --s2: #f2efe9;
+  --border: #e3ddd3;
+  --b2: #c9c1b5;
+  --text: #18160f;
+  --t2: #524e45;
+  --t3: #756f66;
+  --green: #1a5c36;
+  --green2: #7cc595;
+  --green-lt: #7cc595;
+  --gbg: #eaf2ed;
+  --shadow-sm: 0 2px 14px rgba(24,22,15,0.045);
+  --shadow-md: 0 10px 32px rgba(24,22,15,0.08);
+}
+body { font-variant-numeric: tabular-nums; }
+h1.ht, .st, .cta-block h2 { text-wrap: balance; }
+[id] { scroll-margin-top: 60px; }
+a:focus-visible, button:focus-visible, .faq-q:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.faq-q:focus-visible { outline-offset: -2px; }
+.price-card a:focus-visible, .cta-block a:focus-visible, .output-hero a:focus-visible {
+  outline-color: var(--green-lt);
+}
+
+/* Clean Hero & Price Card (no dot-grid noise) */
+.hero { padding: 72px 0 68px; }
+.hero::before, .hero::after, .price-card::before, .cta-block::before, .output-hero::before { display: none; }
+.crumb { color: var(--t2); }
+.crumb::before { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.price-card { box-shadow: var(--shadow-md); }
+.pi, .pci { color: rgba(248,246,242,0.84); }
+.nav-cta:active, .nav-back:active { transform: scale(0.97); }
+
+/* Unified Split Matrix for For-Whom / What-Is-This (matches index.html diff-matrix) */
+.whom-grid, .whom-g, .what-g {
+  gap: 0 !important;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.whom-card, .wc, .what-card {
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 32px !important;
+}
+.whom-card::before, .wc::before, .what-card::before { display: none !important; }
+.whom-card.yes, .wc.yes, .what-card.yes { background: var(--surface); }
+.whom-card.no, .wc.no, .what-card.no { background: var(--s2); border-left: 1px solid var(--border) !important; }
+.whom-item, .wi-item, .wi { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.whom-item:last-child, .wi-item:last-child, .wi:last-child { border-bottom: none; padding-bottom: 0; }
+.whom-items, .wi, .wci, .what-items { gap: 0 !important; }
+.whom-item.y, .wi-item.y, .wi.y { color: var(--text); }
+
+/* Case Cards aligned with index.html */
+.case-card {
+  display: flex !important; flex-direction: column;
+  border-radius: 12px;
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+@media (hover: hover) {
+  .case-card:hover { box-shadow: var(--shadow-sm); border-color: var(--b2); transform: translateY(-2px); }
+}
+.case-card:active { transform: scale(0.99); transition: transform 0.1s ease-out; }
+.card-kpi-badge { font-family: 'Instrument Serif', serif; font-size: 30px !important; font-weight: 400 !important; line-height: 1; }
+.card-body { display: flex; flex-direction: column; flex: 1; }
+.card-divider { margin-top: auto; }
+.card-link { font-weight: 500; }
+
+/* Author & FAQ polish */
+.author-block { box-shadow: var(--shadow-sm); border-radius: 14px; }
+.faq-list { box-shadow: var(--shadow-sm); }
+
+/* Diagnostics specific upgrades */
+.inaction-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.sec-band { background: var(--s2); }
+.area-card {
+  border: none !important;
+  box-shadow: var(--shadow-sm);
+  border-radius: 12px !important;
+  padding: 24px !important;
+}
+.area-num {
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-size: 11px !important; font-weight: 600; letter-spacing: 0.08em;
+  color: var(--t3) !important; margin-bottom: 12px !important;
+}
+.process-steps {
+  border: none !important; border-radius: 0 !important; overflow: visible !important;
+  gap: 28px !important;
+}
+.ps {
+  border: none !important;
+  border-top: 2px solid var(--b2) !important;
+  background: transparent !important;
+  padding: 22px 0 0 !important;
+  transition: border-color 0.2s !important;
+}
+.ps:hover { background: transparent !important; border-top-color: var(--green) !important; }
+.ps-arrow { display: none !important; }
+.ps-num { font-size: 26px !important; color: var(--text) !important; margin-bottom: 10px !important; }
+.output-card { border: none !important; box-shadow: var(--shadow-sm); border-radius: 12px !important; }
+
+/* Strategy specific upgrades (remove AI 9-color rainbow, cohesive Variant B tiles) */
+.bc {
+  border: 1px solid var(--border) !important;
+  border-top: 2px solid var(--b2) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s !important;
+}
+.bc::before { display: none !important; }
+@media (hover: hover) {
+  .bc:hover { box-shadow: var(--shadow-md) !important; border-top-color: var(--green) !important; transform: translateY(-2px); }
+}
+.bc-num {
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-size: 11px !important; font-weight: 600 !important; letter-spacing: 0.08em;
+  color: var(--t3) !important; margin-bottom: 10px !important;
+}
+.symp-card, .obj-card, .matrix-wrap, .do-category, .cycle-wrap, .metric-card {
+  box-shadow: var(--shadow-sm);
+}
+
+/* Partnership specific upgrades */
+.author-block-p {
+  display: grid; grid-template-columns: 80px 1fr; gap: 24px; align-items: start;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 14px; padding: 32px; box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 960px) {
+  .whom-card.no, .wc.no, .what-card.no { border-left: none !important; border-top: 1px solid var(--border) !important; }
+  .inaction-grid { grid-template-columns: 1fr; gap: 28px; }
+  .author-block-p { grid-template-columns: 60px 1fr; }
+}
+@media (max-width: 640px) {
+  .ps { border-bottom: none !important; padding-top: 18px !important; }
+  .author-block, .author-block-p { grid-template-columns: 1fr; padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-delay: 0ms !important; }
+}
+
+
+.author-name { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.author-role { font-size: 13px; color: var(--t3); margin-bottom: 12px; }
+.author-text { font-size: 14px; color: var(--t2); line-height: 1.65; }
+.oh-item-t { color: rgba(248,246,242,0.84) !important; }
+@media (max-width: 960px) {
+  .whom-g { grid-template-columns: 1fr !important; }
+  .author-photo { width: 60px !important; height: 60px !important; }
+}
+
 </style>
 <script type="text/javascript">window._ab_id_=173256</script>
 <script src="https://cdn.botfaqtor.ru/one.js"></script>
@@ -723,22 +883,22 @@ h1.ht{animation:up .6s .12s both}
           <!-- Priority matrix -->
           <div style="margin-top:20px">
             <svg viewBox="0 0 260 120" width="100%" style="max-height:200px">
-              <rect x="2" y="2" width="124" height="57" rx="6" fill="rgba(26,92,54,0.15)" stroke="rgba(26,92,54,0.3)" stroke-width="1"/>
-              <text x="64" y="22" text-anchor="middle" font-size="9.5" font-family="Instrument Sans,sans-serif" fill="#1a5c36" font-weight="700">ДЕЛАТЬ СЕЙЧАС</text>
-              <text x="64" y="34" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#1a5c36">Высокий эффект</text>
-              <text x="64" y="45" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#1a5c36">Быстрая реализация</text>
-              <rect x="132" y="2" width="124" height="57" rx="6" fill="rgba(92,52,10,0.1)" stroke="rgba(92,52,10,0.25)" stroke-width="1"/>
-              <text x="194" y="22" text-anchor="middle" font-size="9.5" font-family="Instrument Sans,sans-serif" fill="#92520c" font-weight="700">ЗАПЛАНИРОВАТЬ</text>
-              <text x="194" y="34" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#92520c">Высокий эффект</text>
-              <text x="194" y="45" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#92520c">Требует ресурсов</text>
-              <rect x="2" y="62" width="124" height="57" rx="6" fill="rgba(168,162,154,0.12)" stroke="rgba(168,162,154,0.3)" stroke-width="1"/>
-              <text x="64" y="82" text-anchor="middle" font-size="9.5" font-family="Instrument Sans,sans-serif" fill="#5a564d" font-weight="700">ДЕЛЕГИРОВАТЬ</text>
-              <text x="64" y="94" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#5a564d">Низкий эффект</text>
-              <text x="64" y="105" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#5a564d">Легко сделать</text>
-              <rect x="132" y="62" width="124" height="57" rx="6" fill="rgba(139,26,26,0.07)" stroke="rgba(139,26,26,0.2)" stroke-width="1"/>
-              <text x="194" y="82" text-anchor="middle" font-size="9.5" font-family="Instrument Sans,sans-serif" fill="#8b1a1a" font-weight="700">ОТКАЗАТЬСЯ</text>
-              <text x="194" y="94" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#8b1a1a">Низкий эффект</text>
-              <text x="194" y="105" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#8b1a1a">Сложно делать</text>
+              <rect x="2" y="2" width="124" height="57" rx="6" fill="rgba(124,197,149,0.14)" stroke="rgba(124,197,149,0.42)" stroke-width="1"/>
+              <text x="64" y="22" text-anchor="middle" font-size="9.5" font-family="Instrument Sans,sans-serif" fill="#96dbb0" font-weight="700">ДЕЛАТЬ СЕЙЧАС</text>
+              <text x="64" y="34" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#d8efe0">Высокий эффект</text>
+              <text x="64" y="45" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#d8efe0">Быстрая реализация</text>
+              <rect x="132" y="2" width="124" height="57" rx="6" fill="rgba(240,184,120,0.12)" stroke="rgba(240,184,120,0.38)" stroke-width="1"/>
+              <text x="194" y="22" text-anchor="middle" font-size="9.5" font-family="Instrument Sans,sans-serif" fill="#f3c58e" font-weight="700">ЗАПЛАНИРОВАТЬ</text>
+              <text x="194" y="34" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#f5e3cc">Высокий эффект</text>
+              <text x="194" y="45" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#f5e3cc">Требует ресурсов</text>
+              <rect x="2" y="62" width="124" height="57" rx="6" fill="rgba(248,246,242,0.08)" stroke="rgba(248,246,242,0.24)" stroke-width="1"/>
+              <text x="64" y="82" text-anchor="middle" font-size="9.5" font-family="Instrument Sans,sans-serif" fill="#e5e1da" font-weight="700">ДЕЛЕГИРОВАТЬ</text>
+              <text x="64" y="94" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#cac5bc">Низкий эффект</text>
+              <text x="64" y="105" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#cac5bc">Легко сделать</text>
+              <rect x="132" y="62" width="124" height="57" rx="6" fill="rgba(230,165,165,0.12)" stroke="rgba(230,165,165,0.36)" stroke-width="1"/>
+              <text x="194" y="82" text-anchor="middle" font-size="9.5" font-family="Instrument Sans,sans-serif" fill="#f0b6b6" font-weight="700">ОТКАЗАТЬСЯ</text>
+              <text x="194" y="94" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#f2d6d6">Низкий эффект</text>
+              <text x="194" y="105" text-anchor="middle" font-size="8" font-family="Instrument Sans,sans-serif" fill="#f2d6d6">Сложно делать</text>
             </svg>
           </div>
         </div>
@@ -854,23 +1014,23 @@ h1.ht{animation:up .6s .12s both}
     <div class="st reveal">Часто спрашивают</div>
     <div class="faq-list reveal">
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">С чего начать — с диагностики или сразу со стратегии?<span class="faq-arr">+</span></div>
+        <div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">С чего начать — с диагностики или сразу со стратегии?<span class="faq-arr">+</span></div>
         <div class="faq-a"><div class="faq-a-inner">Диагностика входит в стратегию как первый этап — отдельно проходить её не обязательно. Если вы уже делали диагностику — учитываем эти данные, это сокращает время работы. Если нет — начинаем с неё в рамках стратегии.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Кто участвует с нашей стороны и сколько времени это займёт?<span class="faq-arr">+</span></div>
+        <div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">Кто участвует с нашей стороны и сколько времени это займёт?<span class="faq-arr">+</span></div>
         <div class="faq-a"><div class="faq-a-inner">Минимально — собственник и ключевые руководители (РОП, маркетолог, коммерческий). Нужны 2–3 интервью по 1–2 часа на каждого. Также интервью с менеджерами и при возможности с несколькими клиентами. Итого с вашей стороны: 8–15 часов за 6–8 недель.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Входит ли внедрение в стоимость?<span class="faq-arr">+</span></div>
+        <div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">Входит ли внедрение в стоимость?<span class="faq-arr">+</span></div>
         <div class="faq-a"><div class="faq-a-inner">Нет. Стратегия — это документ и система приоритетов. Внедрение — отдельный формат (партнёрство по росту). Часть клиентов после стратегии реализуют её самостоятельно. Часть возвращаются для сопровождения — но это отдельное решение, без давления с моей стороны.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Как проходит оплата?<span class="faq-arr">+</span></div>
+        <div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">Как проходит оплата?<span class="faq-arr">+</span></div>
         <div class="faq-a"><div class="faq-a-inner">50% до начала работы, 50% после финальной встречи с разбором. Работаю по договору с юридическим лицом или ИП. Итоговая стоимость фиксируется до старта — никаких доплат в процессе.</div></div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Что если после стратегии решим что нужна помощь с внедрением?<span class="faq-arr">+</span></div>
+        <div class="faq-q" tabindex="0" role="button" aria-expanded="false" onclick="toggleFaq(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleFaq(this)}">Что если после стратегии решим что нужна помощь с внедрением?<span class="faq-arr">+</span></div>
         <div class="faq-a"><div class="faq-a-inner">Тогда обсуждаем партнёрство по росту — формат где я участвую в реализации лично. Многие клиенты принимают это решение в процессе стратегии, когда видят масштаб задачи. Никакого давления — честный разговор о том что нужно в конкретной ситуации.</div></div>
       </div>
     </div>
@@ -919,7 +1079,7 @@ h1.ht{animation:up .6s .12s both}
 var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');ro.unobserve(x.target)}})},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el)});
 window.addEventListener('pageshow', function(e){ if(e.persisted) document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); }); });
-function toggleFaq(btn){var item=btn.parentElement;var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open')});if(!isOpen)item.classList.add('open')}
+function toggleFaq(btn){var item=btn.parentElement;var isOpen=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');var q=i.querySelector('.faq-q');if(q)q.setAttribute('aria-expanded','false')});if(!isOpen){item.classList.add('open');btn.setAttribute('aria-expanded','true')}}
 </script>
   <script src="js/tg-cta.js"></script>
 </body>
