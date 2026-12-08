@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<meta charset="UTF-8">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -14,7 +15,6 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/106763595" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
-<meta charset="UTF-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
@@ -199,6 +199,83 @@ h1.ht { animation:up .6s .12s both; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ══ VARIANT B UNIFIED VISUAL SYSTEM (aligned with index.html) ══ */
+:root {
+  --bg: #f8f6f2;
+  --surface: #ffffff;
+  --s2: #f2efe9;
+  --border: #e3ddd3;
+  --b2: #c9c1b5;
+  --text: #18160f;
+  --t2: #524e45;
+  --t3: #756f66;
+  --green: #1a5c36;
+  --green2: #2d8a55;
+  --green-lt: #7cc595;
+  --gbg: #eaf2ed;
+  --shadow-sm: 0 2px 14px rgba(24,22,15,0.045);
+  --shadow-md: 0 10px 32px rgba(24,22,15,0.08);
+}
+body { font-variant-numeric: tabular-nums; }
+h1, .st, .cta-block h2 { text-wrap: balance; }
+[id] { scroll-margin-top: 60px; }
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.cta-block a:focus-visible, .rev-block a:focus-visible, .results-hero a:focus-visible, .hn-panel a:focus-visible {
+  outline-color: var(--green-lt);
+}
+.btn:active, .nav-cta:active, .nav-back:active { transform: scale(0.96); transition: transform 0.1s ease-out; }
+
+/* Clean Hero & Dark Panels (no dot-grid noise) */
+.hero { padding: 72px 0 68px; }
+.hero::before, .hero::after, .hn-panel::before, .rev-block::before, .results-hero::before, .cta-block::before { display: none !important; }
+.crumb { color: var(--t2); }
+.crumb::before { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.hn-panel, .rev-block, .results-hero { box-shadow: var(--shadow-md); }
+
+/* Elevated clean cards (warm shadow, crisp indices) */
+.prob-card, .pr-card, .ap-card, .seg-card, .ch-card2, .pers-card, .skill-group {
+  border: 1px solid var(--border) !important;
+  border-top: 2px solid var(--b2) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s;
+}
+@media (hover: hover) {
+  .prob-card:hover, .pr-card:hover, .ap-card:hover, .ch-card2:hover {
+    box-shadow: var(--shadow-md);
+    border-top-color: var(--green) !important;
+    transform: translateY(-2px);
+  }
+}
+.prob-n, .pr-num, .ap-num {
+  font-family: 'Instrument Sans', sans-serif !important;
+  font-size: 11px !important; font-weight: 600 !important;
+  letter-spacing: 0.08em; color: var(--t3) !important;
+  margin-bottom: 10px !important;
+}
+.bm-card, .m4, .eff-card, .chart-box, .linechart-wrap, .market-chart-wrap, .factors-wrap, .funnel-wrap, .photo-wrap {
+  box-shadow: var(--shadow-sm);
+  border-radius: 12px;
+}
+
+/* Responsive fixes for previously inline grids */
+.why-grid-fixed { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.kitchen-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.phases-grid-fixed { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 48px; }
+@media (max-width: 760px) {
+  .why-grid-fixed, .kitchen-split-grid, .phases-grid-fixed { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
 </style>
 <script type="text/javascript">window._ab_id_=173256</script>
 <script src="https://cdn.botfaqtor.ru/one.js"></script>
@@ -335,7 +412,7 @@ h1.ht { animation:up .6s .12s both; }
 <!-- ══ WHY EXTERNAL ══ -->
 <div class="sec" style="padding:60px 0">
   <div class="wrap">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px" class="reveal why-grid">
+    <div class="reveal why-grid why-grid-fixed">
       <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:36px">
         <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:20px">Почему не штатный директор</div>
         <div style="font-family:'Instrument Serif',serif;font-size:22px;font-weight:400;letter-spacing:-.01em;margin-bottom:16px;line-height:1.3">Штатный директор решает задачи компании.<br>Внешний — видит то, что изнутри не видно.</div>
@@ -519,7 +596,7 @@ h1.ht { animation:up .6s .12s both; }
 <footer>
   <div class="wrap">
     <div class="fi">
-      <div class="fc">© 2016-2026 Артём Ягелло · jagiello.ru</div>
+      <div class="fc">© 2026 Артём Ягелло · jagiello.ru</div>
       <div class="fl">
         <a href="https://t.me/nofluff_strategy" target="_blank" rel="noopener">Telegram-канал</a>
         <a href="https://t.me/jagiello_connect_bot" class="tg-cta-button" target="_blank" rel="noopener">Обсудить</a>
