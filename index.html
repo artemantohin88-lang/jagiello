@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<meta charset="UTF-8">
   <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -20,7 +21,6 @@
 <meta property="og:image" content="https://jagiello.ru/og_image.png">
 <meta property="og:url" content="https://jagiello.ru">
 <meta property="og:type" content="website">
-<meta charset="UTF-8">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
@@ -403,6 +403,32 @@ h1.hero-headline em { font-style: italic; color: var(--text-2); }
 /* Case Grid */
 .cases-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
 .hands-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.hands-ai {
+  margin-top: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-2);
+  border-left: 3px solid var(--green);
+  border-radius: 10px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  align-items: center;
+}
+.hands-ai-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--green);
+  background: var(--green-bg);
+  padding: 3px 8px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.hands-ai-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.hands-ai-desc { font-size: 13.5px; color: var(--text-2); line-height: 1.58; }
 .case-card {
   display: block;
   background: var(--surface); border: 1px solid var(--border);
@@ -630,6 +656,7 @@ footer { border-top: 1px solid var(--border); padding: 32px 0; }
   .case-visual { min-height: 200px; }
   .how-grid, .cases-grid, .formats-grid, .tg-grid { grid-template-columns: 1fr 1fr; }
   .diff-grid { grid-template-columns: 1fr; }
+  .hands-ai { grid-template-columns: 1fr; gap: 10px; }
   .stat-item { padding: 20px 24px; }
   .cta-block { padding: 48px 32px; }
 }
@@ -718,12 +745,12 @@ h1.hero-headline { animation: fadeUp 0.65s 0.15s both; }
         "itemListElement": [
           {
             "@type": "Offer",
-            "itemOffered": { "@type": "Service", "name": "Стратегическая диагностика", "description": "Финансовый брейкдаун, оценка воронки, клиентской базы и позиционирования. 2–3 недели." },
+            "itemOffered": { "@type": "Service", "name": "Диагностика бизнеса", "description": "Финансовый брейкдаун, оценка воронки, клиентской базы и позиционирования. 2–3 недели." },
             "price": "150000", "priceCurrency": "RUB"
           },
           {
             "@type": "Offer",
-            "itemOffered": { "@type": "Service", "name": "Большая стратегия", "description": "9 направлений: рынок, клиенты, конкуренты, позиция, цена, процессы. Дорожная карта. 6–8 недель." },
+            "itemOffered": { "@type": "Service", "name": "Разработка стратегии компании", "description": "9 направлений: рынок, клиенты, конкуренты, позиция, цена, процессы. Дорожная карта. 6–8 недель." },
             "price": "900000", "priceCurrency": "RUB"
           },
           {
@@ -791,7 +818,7 @@ h1.hero-headline { animation: fadeUp 0.65s 0.15s both; }
 <div class="hero">
   <div class="container">
     <div class="hero-kicker">
-      <div class="hero-kicker-dot"></div> · 
+      <div class="hero-kicker-dot"></div>
       Внешний директор по росту · B2B · B2C · Средний и малый бизнес
     </div>
 
@@ -861,8 +888,8 @@ h1.hero-headline { animation: fadeUp 0.65s 0.15s both; }
         <div class="stat-label">Рост выручки в кейсах</div>
       </div>
       <div class="stat-item reveal reveal-delay-3">
-        <div class="stat-num">100%</div>
-        <div class="stat-label">Клиенты по рекомендации</div>
+        <div class="stat-num">от 50 млн ₽</div>
+        <div class="stat-label">Масштаб компаний-клиентов</div>
       </div>
     </div>
   </div>
@@ -892,6 +919,13 @@ h1.hero-headline { animation: fadeUp 0.65s 0.15s both; }
         <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:5px">Контроль и подрядчики</div>
         <div style="font-size:13px;color:var(--text-2);line-height:1.55">Оцениваю качество работы подрядчиков, останавливаю убыточные проекты, перераспределяю ресурсы</div>
       </div>
+    </div>
+    <div class="hands-ai">
+      <div>
+        <div class="hands-ai-badge">ИИ и данные</div>
+        <div class="hands-ai-title">ИИ с эффектом в прибыли</div>
+      </div>
+      <div class="hands-ai-desc">Собираю рабочие ИИ-инструменты под конкретные задачи бизнеса: разбор звонков и отзывов, анализ клиентской базы, мониторинг цен конкурентов, снятие рутины в продажах и маркетинге. Внедряю только то, что окупается в цифрах.</div>
     </div>
   </div>
 </div>
@@ -1025,7 +1059,7 @@ h1.hero-headline { animation: fadeUp 0.65s 0.15s both; }
         <div class="format-badge-row">
           <div class="format-num">01</div>
         </div>
-        <div class="format-title">Стратегическая диагностика</div>
+        <div class="format-title">Диагностика бизнеса</div>
         <div class="format-duration">2–3 недели</div>
         <ul class="format-list">
           <li>Финансовый брейкдаун — где бизнес теряет деньги прямо сейчас</li>
@@ -1043,7 +1077,7 @@ h1.hero-headline { animation: fadeUp 0.65s 0.15s both; }
           <div class="format-num" style="color:rgba(248,246,242,.82)">02</div>
           <div class="format-badge">Глубокая проработка</div>
         </div>
-        <div class="format-title" style="color:var(--bg)">Большая стратегия</div>
+        <div class="format-title" style="color:var(--bg)">Разработка стратегии компании</div>
         <div class="format-duration">6–8 недель</div>
         <ul class="format-list">
           <li>9 направлений: рынок, клиенты, конкуренты, позиция, цена, процессы</li>
@@ -1270,7 +1304,7 @@ h1.hero-headline { animation: fadeUp 0.65s 0.15s both; }
 <footer>
   <div class="container">
     <div class="footer-inner">
-      <div class="footer-copy">© 2016-2026 Артём Ягелло · jagiello.ru</div>
+      <div class="footer-copy">© 2026 Артём Ягелло · jagiello.ru</div>
       <div class="footer-links">
         <a href="https://jagiello.ru/blog/">Блог</a>
         <a href="https://t.me/nofluff_strategy" target="_blank" rel="noopener">Telegram-канал</a>
